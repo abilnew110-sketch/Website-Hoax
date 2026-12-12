@@ -22,7 +22,8 @@ RUN apt-get update \
         libxml2-dev \
         libzip-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
-    && docker-php-ext-install -j"$(nproc)" bcmath curl exif gd mbstring opcache pdo_pgsql xml zip \
+    && docker-php-ext-install -j"$(nproc)" bcmath exif gd mbstring opcache pdo_pgsql xml zip \
+    && CFLAGS="-Wno-attribute-warning" docker-php-ext-install -j"$(nproc)" curl \
     && a2enmod headers rewrite \
     && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
     && sed -ri 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
