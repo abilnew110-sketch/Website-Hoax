@@ -63,5 +63,15 @@ class DatabaseSeederTest extends TestCase
 
         $this->assertSame('Admin Lama', $admin->nama);
         $this->assertTrue(Hash::check('existing-admin-secret', $admin->password));
+
+        config([
+            'app.seed_admin.name' => null,
+            'app.seed_admin.email' => null,
+            'app.seed_admin.password' => null,
+        ]);
+
+        $this->seed();
+
+        $this->assertDatabaseCount('laporan', 3);
     }
 }
