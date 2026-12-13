@@ -27,8 +27,6 @@ RUN apt-get update \
     && a2enmod headers rewrite \
     && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
     && sed -ri 's/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf \
-    && sed -ri 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
-    && sed -ri 's/<VirtualHost \*:80>/<VirtualHost *:10000>/' /etc/apache2/sites-available/000-default.conf \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
@@ -53,6 +51,6 @@ WORKDIR /var/www/html
 
 COPY --from=app-build --chown=www-data:www-data /var/www/html /var/www/html
 
-EXPOSE 10000
+EXPOSE 80 10000
 
-CMD ["sh", "-c", "php artisan migrate --force && php artisan db:seed --force && exec apache2-foreground"]
+CMD ["sh", "-c", "port=\"${PORT:-80}\" && sed -ri \"s/Listen 80/Listen ${port}/\" /etc/apache2/ports.conf && sed -ri \"s/<VirtualHost .:80>/<VirtualHost *:${port}>/\" /etc/apache2/sites-available/000-default.conf && php artisan migrate --force && php artisan db:seed --force && exec apache2-foreground"]
