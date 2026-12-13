@@ -35,7 +35,7 @@ Nilai rahasia hanya disimpan di `.env` atau pengaturan environment hosting, jang
 php artisan test
 ```
 
-## Deploy ke Render
+## Deploy ke Vercel
 
 Buat database PostgreSQL dan Web Service dari repository GitHub. Pilih runtime **Docker** dan paket **Free**. Isi environment variables pada pengaturan service:
 
